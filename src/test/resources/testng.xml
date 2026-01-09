@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Mobile Automation Suite" verbose="1">
+
+    <test name="Login and Add To Cart Flow">
+        <classes>
+            <class name="assigment.tests.LoginTest"/>
+            <class name="assigment.tests.AddToCartTest"/>
+        </classes>
+    </test>
+
+</suite>
