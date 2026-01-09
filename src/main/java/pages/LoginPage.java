@@ -21,12 +21,10 @@ public class LoginPage extends BasePage {
   @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/nameErrorTV")
   private WebElement errorUsername;
 
-  // bod@example.com
   public void inputUsername(String username) {
     fieldUsername.sendKeys(username);
   }
 
-  // 10203040
   public void inputPassword(String password) {
     fieldPassword.sendKeys(password);
   }

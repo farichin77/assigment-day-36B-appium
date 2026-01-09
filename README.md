@@ -34,12 +34,14 @@ Assigment_day_36B/
 │       ├── java/assigment/
 │       │   ├── core/              # Test infrastructure
 │       │   │   ├── BaseTest.java  # Test setup/teardown
-│       │   │   └── DriverManager.java # Appium driver management
+│       │   │   ├── DriverManager.java # Appium driver management
+│       │   │   └── ConfigReader.java # Configuration properties reader
 │       │   └── tests/             # Test classes
 │       │       ├── LoginTest.java # Login functionality tests
 │       │       └── AddToCartTest.java # Add to cart workflow tests
 │       └── resources/
-│           └── testng.xml         # TestNG configuration
+│           ├── testng.xml         # TestNG configuration
+│           └── config.properties  # Configuration file (git-ignored)
 ├── apk/                           # Mobile application files
 ├── build.gradle                   # Gradle build configuration
 ├── settings.gradle                # Gradle project settings
@@ -76,7 +78,22 @@ appium --port 4723
 - Create/Start Android emulator with name `emulator-5554`
 - Ensure the demo APK file is placed in the `apk/` directory as `demo.apk`
 
-### 5. Run Tests
+### 5. Configure Test Settings
+- Create `src/test/resources/config.properties` file
+- Add your configuration settings:
+```properties
+# Login Credentials
+test.username=your_username@example.com
+test.password=your_password
+
+# Appium Configuration
+appium.server.url=http://127.0.0.1:4723
+device.name=emulator-5554
+app.path=apk/demo.apk
+app.activity=com.saucelabs.mydemoapp.android.view.activities.SplashActivity
+```
+
+### 6. Run Tests
 ```bash
 # Run all tests using TestNG
 ./gradlew test
@@ -135,6 +152,8 @@ The project implements the POM design pattern:
 ## 🔧 Key Features
 
 - **Swipe Functionality**: Custom swipe method to find elements by resource ID
+- **Configuration Management**: Externalized config using properties file
+- **Security**: Credentials separated from code with .gitignore protection
 - **Implicit Waits**: 5-second implicit wait for element presence
 - **Error Handling**: Proper exception handling for driver initialization
 - **Modular Design**: Separation of page objects and test logic

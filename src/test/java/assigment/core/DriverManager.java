@@ -1,5 +1,6 @@
 package assigment.core;
 
+import assigment.core.ConfigReader;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 
@@ -12,17 +13,17 @@ public class DriverManager {
 
     public static void initDriver() {
         UiAutomator2Options options = new UiAutomator2Options()
-                .setDeviceName("emulator-5554")
-                .setApp(System.getProperty("user.dir") + "/apk/demo.apk")
-                .setAppActivity("com.saucelabs.mydemoapp.android.view.activities.SplashActivity")
-                .setAdbExecTimeout(Duration.ofSeconds(10))
-                .setNewCommandTimeout(Duration.ofSeconds(10))
-                .setAppWaitDuration(Duration.ofSeconds(10));
+                .setDeviceName(ConfigReader.getDeviceName())
+                .setApp(System.getProperty("user.dir") + "/" + ConfigReader.getAppPath())
+                .setAppActivity(ConfigReader.getAppActivity())
+                .setAdbExecTimeout(Duration.ofSeconds(ConfigReader.getAdbExecTimeout()))
+                .setNewCommandTimeout(Duration.ofSeconds(ConfigReader.getNewCommandTimeout()))
+                .setAppWaitDuration(Duration.ofSeconds(ConfigReader.getAppWaitDuration()));
 
         try {
-            URL appiumServerUrl = new URL("http://127.0.0.1:4723");
+            URL appiumServerUrl = new URL(ConfigReader.getAppiumServerUrl());
             driver.set(new AndroidDriver(appiumServerUrl, options));
-            driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+            driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(ConfigReader.getImplicitWait()));
         } catch (MalformedURLException e) {
             throw new RuntimeException(e);
         }

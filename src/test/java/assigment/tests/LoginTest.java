@@ -1,6 +1,7 @@
 package assigment.tests;
 
 import assigment.core.BaseTest;
+import assigment.core.ConfigReader;
 import assigment.core.DriverManager;
 import pages.GlobalPage;
 import pages.LoginPage;
@@ -18,7 +19,7 @@ public class LoginTest extends BaseTest {
         globalPage.clickViewMenu();
         globalPage.clickLoginMenuItem();
 
-        loginPage.login("bod@example.com", "10203040");
+        loginPage.login(ConfigReader.getUsername(), ConfigReader.getPassword());
 
         Assert.assertTrue(productPage.isTitlePresent());
     }
