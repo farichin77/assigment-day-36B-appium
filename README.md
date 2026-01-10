@@ -82,10 +82,6 @@ appium --port 4723
 - Create `src/test/resources/config.properties` file
 - Add your configuration settings:
 ```properties
-# Login Credentials
-test.username=your_username@example.com
-test.password=your_password
-
 # Appium Configuration
 appium.server.url=http://127.0.0.1:4723
 device.name=emulator-5554
